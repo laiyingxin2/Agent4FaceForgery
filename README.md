@@ -1,6 +1,6 @@
 # Agent4FaceForgery: Multi-Agent LLM Framework for Realistic Face Forgery Detection
 
-Official implementation of the paper **Agent4FaceForgery: Multi-Agent LLM Framework for Realistic Face Forgery Detection**.
+Official implementation of the paper **Agent4FaceForgery: Multi-Agent LLM Framework for Realistic Face Forgery Detection(CVPR 2026)**.
 
 ---
 
