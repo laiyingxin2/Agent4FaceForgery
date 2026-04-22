@@ -1,0 +1,40 @@
+# Baseline hyperparameters; override from the CLI where needed.
+
+simulation_name: a4ff_default
+seed: 2024
+
+ffpp_real: data/FF++/original_sequences
+ffpp_fake: data/FF++/manipulated_sequences
+
+# phase 1
+n_agents: 4
+blueprints_per_agent: 16
+max_tool_chain: 3
+reflection_threshold: 3
+memory_k: 5
+
+# ARS (paper Eq. 4-5)
+ars:
+  lambda: 0.5
+  n_warmup: 20
+  tau_warmup: 0.2
+  quantile: 0.4
+
+# phase 2
+n_social_agents: 6
+social_rounds: 2
+enable_gemini_auditor: true
+
+# detectors
+xception_ckpt: storage/xception/best.pt
+llava_judge_ckpt: third_party_models/llava-1.5-7b-finetuned
+llava_base: third_party_models/llava-1.5-7b-hf
+
+# LLM driving agents
+llm_model: gpt-4o-mini
+llm_timeout: 60
+llm_max_retries: 5
+
+execution_mode: serial
+num_workers: 8
+device: cuda

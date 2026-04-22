@@ -1,0 +1,28 @@
+# Core
+numpy>=1.23
+Pillow>=9.0
+tqdm>=4.65
+PyYAML>=6.0
+
+# Deep learning / vision
+torch>=2.0
+torchvision>=0.15
+timm>=0.9
+opencv-python>=4.7
+decord>=0.6
+scikit-learn>=1.2
+
+# LLM + embeddings
+openai>=1.30
+transformers>=4.40
+accelerate>=0.27
+sentence-transformers>=2.6
+
+# Face-forgery backends (lazy-loaded; all optional — PIL fallback kicks in if absent)
+diffusers>=0.27
+insightface>=0.7
+onnxruntime-gpu>=1.17 ; platform_system != "Darwin"
+onnxruntime>=1.17    ; platform_system == "Darwin"
+
+# Data prep helpers
+gdown>=5.0

@@ -1,0 +1,76 @@
+# ----- Python -----
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# ----- Notebooks -----
+*.ipynb
+
+# ----- OS / editor -----
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ----- Env files (never commit secrets) -----
+.env
+.env.*
+*.key
+*.pem
+api_key.txt
+
+# ----- Run-time artefacts -----
+storage/
+logs/
+wandb/
+runs/
+cache/
+outputs/
+tmp/
+.tmp/
+
+# ----- Data (keep the repo small) -----
+data/
+datasets/*
+!datasets/.gitkeep
+datasets_meta/*
+!datasets_meta/.gitkeep
+*.jsonl
+*.csv
+*.sqlite
+*.db
+
+# ----- Model weights / intermediates -----
+third_party_models/
+weights/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+*.ckpt
+*.h5
+
+# ----- Media / intermediate images -----
+*.png
+*.jpg
+*.jpeg
+*.mp4
+*.avi
+*.mov
+# ...but still include badges / figures explicitly committed under docs/
+!docs/**/*.png
+!docs/**/*.jpg
