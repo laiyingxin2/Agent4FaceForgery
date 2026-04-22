@@ -3,18 +3,18 @@ Phase-2 OASIS-inspired backend.
 
 Two operating modes:
 
-* `original` (default) — exactly matches the paper's §Phase 2 section:
-    * 6 roles (Watcher/Explorer/Critic/Chatter/Poster/GeminiAuditor)
-    * 4 action categories (viewing/commenting/sharing/labeling)
-    * per-blueprint env, 3 time-steps, no decoys, static follow graph
+* `original` (default):
+    * 6 roles (Watcher / Explorer / Critic / Chatter / Poster / GeminiAuditor)
+    * 4 action categories (viewing / commenting / sharing / labeling)
+    * per-blueprint env, 5 time-steps, no decoys, static follow graph
     * δ labelling via explicit `label_post` + Eq. 6
 
 * `enhanced` (opt-in) — OASIS-faithful extension:
-    * population of 6 core + N ordinary agents sampled from persona DB
-    * 21 fine-grained actions (same 4 categories, finer subtype)
-    * shared env across blueprints, 40-80 time-steps
+    * population of 6 core + N ordinary agents sampled from the persona DB
+    * 21 fine-grained actions (same 4 categories, finer subtypes)
+    * shared env across blueprints, 40–80 time-steps
     * decoy posts for RecSys competition, dynamic follow graph
-    * bonus: enables herd-effect / group-polarization analyses
+    * enables herd-effect / group-polarization analyses
 
 Both modes share the same underlying components below.
 """

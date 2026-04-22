@@ -1,8 +1,8 @@
 """
-Toolbox registry O_ops. The paper defines probabilistic sampling weighted by
-the agent's profile (method diversity T_div + stylistic taste c_k). We
-materialise that as a dict {name: Operator} plus a `sample_chain` helper that
-takes profile hints (`prefer`/`avoid`) and samples a chain of up to n ops.
+Toolbox registry O_ops. Sampling is probabilistic, weighted by the agent's
+profile (method diversity T_div + stylistic taste c_k). This module exposes
+a `{name: Operator}` dict plus a `sample_chain` helper that takes profile
+hints (`prefer`/`avoid`) and samples a chain of up to n operators.
 """
 import random
 from typing import Dict, List, Optional
@@ -25,9 +25,9 @@ OPERATORS: Dict[str, Operator] = _register(
     AttrAgeEdit(), AttrExprEdit(), AttrGenderEdit(),
     # style (classical)
     StyleSBI(), StyleInversion(), StyleRelighting(),
-    # style (diffusion-based identity injection) — toolbox extension per
-    # paper's "style-based synthesis" category, grounds downstream Phase-1
-    # generation in SOTA diffusion face forgeries
+    # style (diffusion-based identity injection) — grounds Phase-1
+    # generation in SOTA diffusion face forgeries under the "style-based
+    # synthesis" category
     IPAdapterFaceIDStyle(), InstantIDStyle(), PuLIDStyle(), FluxStyle(),
 )
 

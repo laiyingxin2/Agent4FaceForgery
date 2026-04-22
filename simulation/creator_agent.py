@@ -34,7 +34,7 @@ class ForgeryBlueprint:
     op_chain: List[Tuple[str, Dict[str, Any]]]
     image_path: str            # where the forged image is written
     caption: str
-    delta: int                 # text-image consistency (paper eq. 6, creator-side)
+    delta: int                 # text-image consistency label δ (Eq. 6, creator-side)
     s_llm: float
     s_disc: float
     s_fused: float

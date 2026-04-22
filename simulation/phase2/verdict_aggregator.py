@@ -130,7 +130,7 @@ def aggregate_verdict(platform, post_id: int, llm_client=None,
 
 
 def apply_eq6(y: int, claim_type: str) -> int:
-    """Paper Eq. 6: δ=1 if claim disagrees with ground truth, else 0."""
+    """Eq. 6: δ=1 if claim disagrees with ground truth, else 0."""
     if y == 1 and claim_type == "authentic":
         return 1
     if y == 0 and claim_type == "forged":

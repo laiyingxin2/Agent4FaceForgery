@@ -1,11 +1,14 @@
 """
-Agent memory module: factual + evaluative JSON records, LLM-driven reflection.
+Agent memory module (Phase 1, Memory Module).
 
-Mirrors  but:
-  * two memory types are factual / evaluative (paper, not factual / emotional)
-  * reflection is triggered by importance-accumulation, and yields structured
-    takeaways + a next_plan_bias JSON that the creator's action module
-    consumes directly (not just free-text).
+Two memory types:
+  * factual     — objective details of past edits, logged as structured JSON
+  * evaluative  — subjective assessments (e.g. seam visibility, blend quality)
+
+Supports three operations — retrieval, writing, and LLM-driven reflection.
+Reflection is gated by an importance-accumulation threshold and emits a
+``next_plan_bias`` JSON (prefer / avoid operator lists) that the creator's
+action module consumes directly on the next round.
 """
 import json
 import time

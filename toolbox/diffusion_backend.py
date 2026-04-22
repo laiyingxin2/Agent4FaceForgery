@@ -10,8 +10,8 @@ an operator is actually called. All weights come from the user's
 third_party_models/ directory — there is no HuggingFace hub access at runtime
 EXCEPT for the base SD model, which is auto-downloaded once and then cached.
 
-Usage via toolbox.diffusion operators; the paper categorises these as
-`style-based synthesis` (§Data Generation Pipeline).
+Exposed via toolbox.diffusion operators under the `style-based synthesis`
+category.
 """
 import os
 import threading
@@ -254,12 +254,12 @@ def pulid_swap(
 
 
 # -------------------------------------------------------------------------
-# Flux (paper §Action: "Style-Based Synthesis ... e.g. Flux Pro")
+# Flux (Style-Based Synthesis — Flux Pro and related)
 #
-# We use the PuLID-FLUX bridge if installed (pulid_flux from github), else
-# gracefully fall back to vanilla FLUX text-to-image with a prompt that
+# We use the PuLID-FLUX bridge if installed (pulid_flux from GitHub); else
+# we gracefully fall back to vanilla FLUX text-to-image with a prompt that
 # mentions the identity in natural language. When neither is available we
-# fall back to IP-Adapter-FaceID. This guarantees the pipeline never blocks.
+# fall back to IP-Adapter-FaceID, so the pipeline never blocks.
 # -------------------------------------------------------------------------
 def _get_flux(device="cuda"):
     with _LOCK:
@@ -278,8 +278,8 @@ def _get_flux(device="cuda"):
             return _CACHE["flux"]
         except Exception:
             pass
-        # Vanilla FLUX text-to-image (no identity conditioning; paper allows
-        # style-only regeneration as a forgery type).
+        # Vanilla FLUX text-to-image (no identity conditioning; style-only
+        # regeneration is a valid forgery type in the style-based category).
         try:
             from diffusers import FluxPipeline
             pipe = FluxPipeline.from_pretrained(FLUX_BASE, torch_dtype=torch.bfloat16)

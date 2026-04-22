@@ -1,7 +1,7 @@
 """
-Style-based / GAN-inversion operators. These are the hardest-to-detect class
-in the paper (SBI, fine-grained inversions). Fallbacks apply colour-space and
-high-frequency reconstruction tricks that leave subtle artifacts.
+Style-based / GAN-inversion operators — the hardest-to-detect class (SBI,
+fine-grained inversions). Fallbacks apply colour-space and high-frequency
+reconstruction tricks that leave subtle artefacts.
 """
 import numpy as np
 from PIL import Image, ImageEnhance, ImageFilter

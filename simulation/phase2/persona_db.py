@@ -2,18 +2,17 @@
 Persona generator inspired by OASIS §E.1-E.3 (Census-calibrated user creation)
 and LLM Economist (ACS-sampled personas).
 
-Since we don't need the paper's 4-role taxonomy to match a real demographic
-(face-forgery audience isn't Census-calibrated anyway), we generate personas
-along 4 *behavioural* dimensions:
+Personas are generated along four behavioural dimensions rather than census
+demographics, since the face-forgery audience is not Census-calibrated:
 
     age_tier       : young (18-30) / mid (30-50) / old (50+)
     tech_literacy  : low / medium / high       (affects ability to spot fakes)
     skepticism     : float in [0, 1]           (how critical they are)
     herd_bias      : float in [0, 1]           (how easily swayed by majority)
 
-Each persona also inherits one of the 6 roles (Watcher / Explorer / Critic /
-Chatter / Poster / GeminiAuditor). In `original` mode we lock the role
-mix to 1:1:1:1:1:1 (6 core agents, optionally scaled up by duplicating).
+Each persona inherits one of six roles: Watcher / Explorer / Critic /
+Chatter / Poster plus the adversarial GeminiAuditor. In `original` mode the
+default population is one agent per role (six agents total).
 
 Personas are deterministic given a seed so runs are reproducible.
 """
@@ -104,20 +103,25 @@ _ROLE_PRIORS = {
 _TECH_MAP = {0: "low", 1: "medium", 2: "high"}
 
 
-# Default 8-agent council: 1 Poster (publishes, doesn't vote),
-# 2 Critics (artefact hunters), 3 Watchers (casual), 1 Chatter (herd-prone),
-# 1 GeminiAuditor (adversarial).
-# This mix recovers paper Fig.3(b) "Default" while allowing the Critic camp
-# to sometimes beat the Auditor camp — producing BOTH positive and negative
-# samples in the final δ distribution.
+# Default council: six core agents — one of each role (5 user roles +
+# GeminiAuditor).
 _DEFAULT_CORE_MIX = [
+    ("Watcher", 1), ("Explorer", 1), ("Critic", 1), ("Chatter", 1),
+    ("Poster", 1), ("GeminiAuditor", 1),
+]
+
+# Opt-in balanced council that amplifies the Critic camp so Critics have a
+# realistic shot at outvoting an aggressive Auditor + herd camp. Useful when
+# you want to keep the δ distribution close to 50/50 on small runs. Enable
+# via core_mix=BALANCED_CORE_MIX.
+BALANCED_CORE_MIX = [
     ("Poster", 1), ("Critic", 2), ("Watcher", 3), ("Chatter", 1),
-    ("GeminiAuditor", 1),
+    ("Explorer", 1), ("GeminiAuditor", 1),
 ]
 
 
 def build_population(
-    n_core: int = 8,
+    n_core: int = 6,
     n_ordinary: int = 0,
     seed: int = 0,
     role_mix_ordinary: Optional[List[str]] = None,
@@ -125,15 +129,14 @@ def build_population(
 ) -> List[Persona]:
     """Create a Persona list.
 
-    original mode: n_core=8 with default mix
-      1 Poster + 2 Critic + 3 Watcher + 1 Chatter + 1 GeminiAuditor
-    recovers a balanced council where Critics have a realistic shot at
-    outvoting the Auditor+herd camp.
+    original mode: n_core=6 with _DEFAULT_CORE_MIX — one Watcher, one
+    Explorer, one Critic, one Chatter, one Poster, one GeminiAuditor.
 
     enhanced mode: on top of core, add N ordinary users sampled from
     {Watcher, Chatter, Explorer} with stochastic priors.
 
-    Callers may override `core_mix` as a list of (role, count) pairs.
+    Callers may override `core_mix` with a list of (role, count) pairs — pass
+    `BALANCED_CORE_MIX` for the 8-agent Critic-heavy council.
     """
     rng = random.Random(seed)
     out: List[Persona] = []

@@ -4,7 +4,7 @@ Phase-2 Social Interaction Trajectory Collection.
 Implements the 5 regular roles (Watcher / Explorer / Critic / Chatter /
 Poster) plus the adversarial Gemini Auditor. A SocialArena orchestrates a
 multi-round thread, then the ThreadLabeler distils a dominant claim and
-applies the δ(x', c') labelling function from Eq. 6 of the paper.
+applies the δ(x', c') labelling function (Eq. 6).
 """
 import json
 import os
@@ -110,8 +110,8 @@ class ThreadLabeler:
     """
     Distil final claim from the thread and apply δ(x', c').
 
-    δ = 1 denotes a text-image MISMATCH (i.e. a hard NEGATIVE for a
-    consistency detector) as in paper Eq. 6:
+    δ = 1 denotes a text-image MISMATCH (a hard NEGATIVE for a consistency
+    detector), per Eq. 6:
       δ = 1 if (y=1 and claim=authentic) or (y=0 and claim=forged)
       δ = 0 otherwise (aligned / corrected)
 

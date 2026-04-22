@@ -1,7 +1,7 @@
 """
 Agent4FaceForgery entrypoint.
 
-The CLI drives both phases of the pipeline described in the paper:
+The CLI drives both phases of the pipeline:
   • Phase 1 — forgery blueprint generation with Adaptive Rejection Sampling
   • Phase 2 — social interaction simulation and text-image consistency labelling
 

@@ -1,12 +1,12 @@
 """
 Creator profile = (quantifiable traits v_k, stylistic taste c_k).
 
-v_k = (T_freq, T_div, T_conf), each discretised into 3 tiers and turned into a
-natural-language description (parallel to 's activity/conformity/
-diversity dicts).
+v_k = (T_freq, T_div, T_conf), each discretised into three tiers with a
+natural-language description so prompts can embed the agent's behaviour
+verbatim.
 
-c_k is pre-computed (GPT-4V in the paper) and loaded from the profiles CSV; we
-leave a hook to re-generate via the LLM client if missing.
+c_k is pre-computed (via a multimodal LLM) and loaded from the profiles CSV;
+the builder also has a hook to regenerate it via the LLM client if missing.
 """
 from dataclasses import dataclass
 from typing import Dict
@@ -46,9 +46,9 @@ class CreatorProfile:
     freq_tier: int                   # 1..3
     div_tier: int                    # 1..3
     conf_tier: int                   # 1..3
-    freq_raw: float = 0.0            # |forgeries_k|
-    div_raw: float = 0.0             # |unique methods|
-    conf_raw: float = 0.0            # avg Pop(target)
+    freq_raw: float = 0.0            # Eq. 1: |forgeries_k|
+    div_raw: float = 0.0             # Eq. 1: |∪_i {method_i}|
+    conf_raw: float = 0.0            # Eq. 2: (1/|forgeries_k|) · Σ Pop(target_i)
 
     @property
     def freq_dsc(self) -> str:

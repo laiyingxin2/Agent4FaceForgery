@@ -1,7 +1,7 @@
 """
-Diffusion-based style operators, mapped to the paper's `style-based synthesis`
-category. Each operator takes a PIL image, uses diffusion identity injection
-to re-generate a face, and returns the generated PIL image.
+Diffusion-based style operators in the `style-based synthesis` category.
+Each operator takes a PIL image, uses diffusion identity injection to
+re-generate a face, and returns the generated PIL image.
 
 If the underlying pipeline cannot be loaded (missing base model, CUDA OOM,
 etc.) the operator transparently falls back to a lightweight PIL perturbation

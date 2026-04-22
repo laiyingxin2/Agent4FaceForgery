@@ -1,7 +1,7 @@
 """
 Xception backbone + linear binary head. We use timm's implementation if
-available (it matches the paper's Xception with depthwise separable convs)
-and fall back to a torchvision-free minimal Xception if timm is not
+available (the canonical depthwise-separable-conv Xception from Chollet
+2017) and fall back to a torchvision-free minimal Xception if timm is not
 installed. The head outputs a single logit: p_fake = sigmoid(logit).
 """
 from typing import Optional

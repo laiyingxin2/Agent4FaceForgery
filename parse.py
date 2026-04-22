@@ -38,7 +38,7 @@ def parse_args():
                    help="q in Quantile(..., q) = τ (rejection rate)")
     p.add_argument("--llava_in_ars", action="store_true",
                    help="Use LLaVA forgery judge alongside Xception for s_disc "
-                        "(paper §Scoring and Filtering).")
+                        "(part of s_disc in the ARS gate).")
     p.add_argument("--llava_ars_weight", type=float, default=0.5,
                    help="Weight of LLaVA vs Xception inside s_disc "
                         "when --llava_in_ars is set.")
@@ -51,28 +51,29 @@ def parse_args():
     p.add_argument("--phase2_backend", choices=["legacy", "oasis_mini", "population"],
                    default="population",
                    help="Phase 2 backend:\n"
-                        "  legacy     = round-robin SocialArena (paper-era minimal)\n"
+                        "  legacy     = round-robin SocialArena (minimal)\n"
                         "  oasis_mini = SocialEnv per-bp (v1 oasis-inspired)\n"
                         "  population = PopulationEnv with mode flag (DEFAULT)")
 
     # ---- PopulationEnv mode presets (Option A) ----
     p.add_argument("--phase2_mode", choices=["original", "enhanced"],
                    default="original",
-                   help="original: 6 core roles × per-bp × 4 action cats × 3 steps "
-                        "(matches paper §Phase 2 verbatim). "
-                        "enhanced: shared population, decoys, 40-steps, 21 actions.")
+                   help="original: 6 core roles × per-bp × 4 action cats × "
+                        "5 time-steps (Phase 2 default). "
+                        "enhanced: shared population, decoys, 40 steps, 21 "
+                        "fine-grained actions.")
 
     # ---- Sub-flags (override mode defaults) ----
     p.add_argument("--phase2_shared_env", action="store_true", default=None,
                    help="Shared env across bp. Default follows --phase2_mode.")
     p.add_argument("--phase2_decoy_posts", type=int, default=None,
-                   help="Number of decoy posts to inject. Default: 50 for enhanced, 0 for paper.")
+                   help="Number of decoy posts to inject. Default: 50 for enhanced, 0 for original.")
     p.add_argument("--phase2_dynamic_graph", action="store_true", default=None,
                    help="Allow follow/unfollow/mute to mutate graph. Default follows mode.")
     p.add_argument("--phase2_n_ordinary", type=int, default=None,
-                   help="Extra ordinary agents on top of 6 core. Default: 50 for enhanced, 0 for paper.")
+                   help="Extra ordinary agents on top of 6 core. Default: 50 for enhanced, 0 for original.")
     p.add_argument("--phase2_steps", type=int, default=None,
-                   help="Time-steps per blueprint. Default: 40 for enhanced, 3 for paper.")
+                   help="Time-steps per blueprint. Default: 40 for enhanced, 5 for original.")
     p.add_argument("--phase2_force_vote", action="store_true", default=True,
                    help="Force all seeing-agents to label_post at final step (for voting).")
     p.add_argument("--phase2_max_tokens", type=int, default=700)

@@ -1,14 +1,12 @@
 """
 Action space for Phase 2. Two modes:
 
-  * original  (default) — 4 categories directly from A4FF paper:
-        viewing / commenting / sharing / labeling
-      expanded to 6 leaf actions: do_nothing, create_comment, repost, like,
-      dislike, label_post.  This matches the paper's §Phase 2 narrative
-      exactly.
+  * original  (default) — four categories (viewing / commenting / sharing /
+      labeling) expanded to six leaf actions: do_nothing, create_comment,
+      repost, like, dislike, label_post.
 
-  * enhanced        (opt-in, OASIS-inspired) — 21 fine-grained actions
-      subsumed under the same 4 categories:
+  * enhanced  (opt-in, OASIS-inspired) — 21 fine-grained actions grouped
+      under the same four categories:
         viewing   : refresh, trend, do_nothing
         commenting: create_comment, like_comment, dislike_comment,
                     unlike_comment, undo_dislike_comment
@@ -17,8 +15,8 @@ Action space for Phase 2. Two modes:
         extra     : search_posts, search_users, create_post
 
 The enhanced set is backward-compatible: a JSON action produced under
-original is parseable under enhanced. The mode flag only restricts
-which actions the PROMPT advertises to the LLM.
+original is parseable under enhanced. The mode flag only restricts which
+actions the PROMPT advertises to the LLM.
 """
 import json
 import re
@@ -27,7 +25,7 @@ from typing import Any, Dict, List, Optional
 
 
 # ---------------------------------------------------------------------------
-# Canonical 4-category action taxonomy (paper §Phase 2)
+# Canonical 4-category action taxonomy
 # ---------------------------------------------------------------------------
 CATEGORIES = {
     "viewing":    ["do_nothing", "refresh", "trend"],
@@ -39,7 +37,7 @@ CATEGORIES = {
 }
 
 ORIGINAL_ACTIONS = [
-    # one per category — matches paper's "viewing, commenting, sharing, labeling"
+    # one per category: viewing, commenting, sharing, labeling
     "do_nothing",        # viewing
     "create_comment",    # commenting
     "repost",            # sharing

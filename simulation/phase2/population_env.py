@@ -76,8 +76,11 @@ class PopulationEnv:
 
     # ------------------------------------------------------------------
     def seed_population(self) -> None:
-        pop = build_population(n_core=6, n_ordinary=self.n_ordinary,
-                                seed=getattr(self.args, "seed", 0))
+        pop = build_population(
+            n_core=6,
+            n_ordinary=self.n_ordinary,
+            seed=getattr(self.args, "seed", 0),
+        )
         for p in pop:
             self.personas[p.user_id] = p
             self.platform.register_user(

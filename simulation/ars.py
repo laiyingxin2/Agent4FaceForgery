@@ -1,14 +1,14 @@
 """
-Adaptive Rejection Sampling (Eq. 4 + Eq. 5 in the paper).
+Adaptive Rejection Sampling (Eq. 4 + Eq. 5).
 
   s_i = λ · s_LLM + (1 − λ) · s_disc
   accept iff s_i > τ
   τ = τ_warmup                                         (for first N_warmup)
   τ = Quantile({s_j : j ∈ Accepted}, q)                (thereafter)
 
-We keep the set of accepted scores bounded (ring buffer) so the quantile
-estimate reflects *recent* accepted quality — this matches the intent of the
-paper's "progressively select higher-quality, more challenging examples".
+The accepted-score set is kept bounded (ring buffer) so the quantile
+estimate reflects *recent* accepted quality, progressively tightening the
+difficulty threshold over time.
 """
 from collections import deque
 from dataclasses import dataclass
@@ -46,9 +46,8 @@ class AdaptiveRejectionSampler:
 
     # ------------------------------------------------------------------
     def _tau(self) -> float:
-        # Paper §Method: "For the first N_warmup samples" — gate on samples
-        # SEEN, not accepted. Otherwise, harsh warmup thresholds can trap us
-        # forever in warmup (no accepts → no quantile).
+        # Gate warmup on samples SEEN, not accepted — otherwise a harsh
+        # warmup threshold can trap us forever (no accepts → no quantile).
         if self.n_seen < self.n_warmup or not self.accepted_scores:
             return self.tau_warmup
         sorted_s = sorted(self.accepted_scores)

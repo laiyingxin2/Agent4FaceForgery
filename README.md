@@ -31,9 +31,9 @@ contact with the real internet. **Agent4FaceForgery** closes that gap by
    that are *challenging* for an external detector.
 2. **Phase 2 — Social Interaction Trajectory.** Each accepted blueprint is
    dropped into an OASIS-inspired social platform where Posters, Critics,
-   Watchers, Chatters, and a GeminiAuditor interact under a recommender
-   system. Their follower-weighted verdict yields the text-image consistency
-   label **δ ∈ {0, 1}** from Eq. (6) of the paper.
+   Watchers, Explorers, Chatters, and a GeminiAuditor interact under a
+   recommender system. Their follower-weighted verdict yields the text-image
+   consistency label **δ ∈ {0, 1}**.
 
 The pipeline emits a single **JSONL** with rows `(image, text, y, δ, …)` that
 plugs directly into any downstream detector — Xception, CLIP, **LLaVA**, ViT.
@@ -210,14 +210,22 @@ Two presets via `--phase2_mode`:
 
 | | **`original`** *(default)* | **`enhanced`** |
 |---|---|---|
-| Aim | matches paper §Phase 2 verbatim | OASIS-faithful extension for ablations |
-| Agents | 8 core (2 Critics / 3 Watchers / 1 Chatter / 1 Poster / 1 GeminiAuditor) | + N ordinary users sampled from a persona DB |
+| Agents | **6 core** — 1 each of Watcher / Explorer / Critic / Chatter / Poster / GeminiAuditor | + N ordinary users sampled from a persona DB |
 | Time steps / blueprint | 5 | 40 |
-| Action catalogue | 6 leaf actions in 4 paper-specified categories | 21 fine-grained actions |
+| Action catalogue | 6 leaf actions in 4 categories (viewing / commenting / sharing / labeling) | 21 fine-grained actions |
 | Decoy posts | 0 | 50 |
 | Environment | per-blueprint | shared across blueprints |
 | Follow graph | static | follow / unfollow / mute mutate |
 | Typical actions / bp | 7–15 | 40–120 |
+
+For a Critic-heavy council (useful when you want Critics to outnumber the
+herd camp in ablation sweeps), import the built-in `BALANCED_CORE_MIX`
+preset:
+
+```python
+from simulation.phase2.persona_db import build_population, BALANCED_CORE_MIX
+pop = build_population(n_core=8, core_mix=BALANCED_CORE_MIX, seed=0)
+```
 
 The six roles view / comment / share / label under a Reddit-style hot-score
 recommender augmented with sentence-embedding personalisation. Verdicts are
@@ -308,11 +316,11 @@ Agent4FaceForgery/
 │   ├── llm_client.py                 # OpenAI-compatible wrapper (retry + CoT)
 │   ├── social_agent.py               # lightweight per-blueprint SocialArena
 │   └── phase2/
-│       ├── action.py                 # 21 actions × 4 paper categories
+│       ├── action.py                 # 21 actions × 4 categories
 │       ├── clock.py                  # 24-dim hourly activity / time steps
 │       ├── recsys.py                 # hot-score + interest-based RecSys
 │       ├── mini_platform.py          # SQLite env server (6 tables)
-│       ├── persona_db.py             # 8-agent default mix + ordinary users
+│       ├── persona_db.py             # 6-agent default mix + ordinary users
 │       ├── decoy_generator.py        # non-forgery post pool
 │       ├── population_env.py         # PopulationEnv orchestrator
 │       └── verdict_aggregator.py     # follower-weighted voting → δ (Eq. 6)

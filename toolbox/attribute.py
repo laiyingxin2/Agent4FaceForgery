@@ -1,8 +1,8 @@
 """
 Attribute & expression editing operators (age, gender, expression,
-accessories) — modelled after StarGAN / AttGAN in the paper. Fallback
-implementations use PIL colour / warp ops so the whole pipeline is testable
-without loading the full GAN zoo.
+accessories) — StarGAN / AttGAN style. Fallback implementations use PIL
+colour / warp ops so the whole pipeline is testable without loading the
+full GAN zoo.
 """
 import numpy as np
 from PIL import Image, ImageFilter, ImageOps

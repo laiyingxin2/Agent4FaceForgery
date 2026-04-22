@@ -233,7 +233,8 @@ class Arena:
         if self.social_arena is None:
             self.social_arena = SocialArena(self.args, self.llm)
             # If LLaVA was used in Phase-1 ARS, reuse it to model-ground the
-            # Phase-2 δ per the audit (paper's "Xception AND LLaVA" coverage).
+            # Phase-2 δ — Xception and LLaVA together cover both visual
+            # artefacts and caption semantics in the judge stack.
             self.labeler = ThreadLabeler(self.llm, llava_judge=self.llava_judge)
 
     def _load_blueprints_from_jsonl(self) -> List[ForgeryBlueprint]:
@@ -263,10 +264,10 @@ class Arena:
     def _run_thread(self, bp: ForgeryBlueprint, idx: int):
         """Route to the selected Phase-2 backend.
 
-        - `population` (default, Option A with mode flag): uses PopulationEnv;
-          `--phase2_mode original` (default) runs per-bp identical to
-          the paper's §Phase 2 description, `--phase2_mode enhanced` shares
-          environment across bps with decoys, 21 actions, longer time loop.
+        - `population` (default): uses PopulationEnv. `--phase2_mode original`
+          runs per-bp with 6 core agents and the 6-leaf action set;
+          `--phase2_mode enhanced` shares the environment across blueprints
+          with decoys, the 21-action set, and a longer time loop.
         - `oasis_mini` (v1): per-bp SocialEnv.
         - `legacy`: the original 6-role round-robin SocialArena.
         """
@@ -413,11 +414,11 @@ class Arena:
                     _tb.print_exc()
 
         # ------------------------------------------------------------------
-        # Emit training rows. The paper's §Problem Formulation requires BOTH
-        # Real Samples {(x_i, c_i, y=0, δ=1)} AND Forged Samples
-        # {(x'_j, c'_j, y=1, δ'_j)}. We write both, with two distinct δ keys
-        # so downstream loaders can consume either the creator-side δ' (from
-        # CREATOR_DESCRIBE_PROMPT) or the social-δ (Eq. 6, from the thread).
+        # Emit training rows. The output dataset contains both Real Samples
+        # {(x_i, c_i, y=0, δ=1)} and Forged Samples {(x'_j, c'_j, y=1, δ'_j)},
+        # with two distinct δ keys so downstream loaders can consume either
+        # the creator-side δ' (from CREATOR_DESCRIBE_PROMPT) or the social-δ
+        # aggregated over the thread (Eq. 6).
         # ------------------------------------------------------------------
         n_neg, n_pos, n_real = 0, 0, 0
         for bp, thread in threads:
@@ -443,9 +444,9 @@ class Arena:
             else:
                 n_pos += 1
 
-            # Creator-side caption as a second row IF it diverges from the
-            # social-summarised claim — matches paper's "both matching and
-            # mismatching text descriptions" per image.
+            # Emit the creator-side caption as a second row when it diverges
+            # from the social-summarised claim — giving each image BOTH a
+            # matching and a mismatching text description.
             if bp.caption and bp.caption != thread.final_claim:
                 row2 = dict(row)
                 row2["text"] = bp.caption
@@ -456,8 +457,7 @@ class Arena:
 
         # ------------------------------------------------------------------
         # Real-sample rows (y=0, δ=1). We skip the social simulation for
-        # speed and emit each real source path with a neutral caption. This
-        # matches the paper's clean real-sample construction.
+        # speed and emit each real source path with a neutral caption.
         # ------------------------------------------------------------------
         n_real_target = len(threads)  # keep the dataset roughly balanced
         try:
